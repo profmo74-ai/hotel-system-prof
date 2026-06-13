@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f5f7fa;
+        }
+
+        .topbar {
+            background: #111;
+            color: white;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .searchbar {
+            padding: 10px;
+            text-align: center;
+        }
+
+        input, select {
+            padding: 6px;
+            margin: 4px;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .card {
+            width: 260px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+        }
+
+        .card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .content {
+            padding: 12px;
+        }
+
+        .available { color: green; font-weight: bold; }
+        .booked { color: red; font-weight: bold; }
+
+        input {
+            width: 90%;
+            padding: 6px;
+            margin: 4px 0;
+        }
+
+        button {
+            padding: 6px 10px;
+            cursor: pointer;
+            background: #111;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+
+        a {
+            display: block;
+            margin-top: 6px;
+            color: #007bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="topbar">
+    🏨 Hotel Management System
+</div>
+
+<!-- 🟢 SEARCH + FILTER -->
+<div class="searchbar">
+    <form method="get">
+        <input name="search" placeholder="Search Room ID">
+        
+        <select name="status">
+            <option value="">All Rooms</option>
+            <option value="متاح">متاح</option>
+            <option value="محجوز">محجوز</option>
+        </select>
+
+        <button type="submit">بحث</button>
+    </form>
+</div>
+
+<div class="container">
+
+{% for room in rooms %}
+
+<div class="card">
+
+    <!-- 🟢 صور مختلفة حسب رقم الغرفة -->
+    {% if room.id < 200 %}
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945">
+    {% elif room.id < 300 %}
+        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427">
+    {% else %}
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b">
+    {% endif %}
+
+    <div class="content">
+
+        <h3>Room {{ room.id }}</h3>
+
+        <div class="{% if room.status == 'متاح' %}available{% else %}booked{% endif %}">
+            {{ room.status }}
+        </div>
+
+        <p>Guest: {{ room.guest }}</p>
+        <p>From: {{ room.from }}</p>
+        <p>To: {{ room.to }}</p>
+
+        <form action="/book/{{room.id}}" method="post">
+            <input name="guest" placeholder="Guest Name" required>
+            <input type="date" name="from" required>
+            <input type="date" name="to" required>
+            <button type="submit">Book</button>
+        </form>
+
+        <a href="/clear/{{room.id}}">Clear Room</a>
+
+    </div>
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

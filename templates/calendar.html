@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Calendar</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f5f7fa;
+        }
+
+        .topbar {
+            background: #111;
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .back {
+            display: inline-block;
+            margin: 10px;
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+        }
+
+        .room-id {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .status {
+            margin: 8px 0;
+            font-weight: bold;
+        }
+
+        .booked {
+            color: red;
+        }
+
+        .free {
+            color: green;
+        }
+
+        .info {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            background: #eee;
+            margin-top: 5px;
+        }
+
+        .header-box {
+            text-align: center;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="topbar">
+    📅 Hotel Booking Calendar
+</div>
+
+<div class="container">
+
+<a class="back" href="/">⬅ العودة للرئيسية</a>
+
+<div class="header-box">
+    <h2>عرض الحجوزات لكل الغرف</h2>
+    <p>نظام عرض احترافي للحجوزات (Calendar View)</p>
+</div>
+
+<div class="grid">
+
+{% for room in rooms %}
+
+<div class="card">
+
+    <div class="room-id">Room {{ room.id }}</div>
+
+    {% if room.status == 'محجوز' %}
+        <div class="status booked">🔴 محجوز</div>
+
+        <div class="info">
+            👤 النزيل: {{ room.guest }} <br>
+            📅 من: {{ room.from }} <br>
+            📅 إلى: {{ room.to }}
+        </div>
+
+        <div class="tag">Booked</div>
+
+    {% else %}
+        <div class="status free">🟢 متاح</div>
+
+        <div class="info">
+            هذه الغرفة متاحة للحجز الآن
+        </div>
+
+        <div class="tag">Available</div>
+    {% endif %}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+</html>
